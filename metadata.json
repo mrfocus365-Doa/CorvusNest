@@ -1,0 +1,6 @@
+{
+  "name": "Crown Culture",
+  "description": "Apparel design studio for crafting custom t-shirts, hoodies, and sweatpants with an interactive drag-and-drop editor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

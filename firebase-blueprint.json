@@ -1,0 +1,239 @@
+{
+  "entities": {
+    "ApparelDesign": {
+      "title": "ApparelDesign",
+      "description": "Custom apparel garment design created in the Crown Culture studio.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID of the authenticated owner."
+        },
+        "title": {
+          "type": "string",
+          "description": "User-defined design name (1-60 chars)."
+        },
+        "garmentType": {
+          "type": "string",
+          "enum": ["TEE", "HOODIE", "SWEATPANTS"],
+          "description": "Base garment silhouette type."
+        },
+        "fit": {
+          "type": "string",
+          "enum": ["BOXY", "OVERSIZED", "RELAXED"],
+          "description": "Garment cut and silhouette fit."
+        },
+        "sizeTag": {
+          "type": "string",
+          "enum": ["S", "M", "L", "XL", "XXL"],
+          "description": "Woven neck/waist size label."
+        },
+        "garmentColorHex": {
+          "type": "string",
+          "description": "Hex color of the garment fabric (#RRGGBB)."
+        },
+        "garmentColorName": {
+          "type": "string",
+          "description": "Curated colorway label (1-40 chars)."
+        },
+        "layers": {
+          "type": "array",
+          "description": "Up to 24 graphic, uploaded image, and typography layers placed on front/back of the garment."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "garmentType",
+        "fit",
+        "sizeTag",
+        "garmentColorHex",
+        "garmentColorName",
+        "layers",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MarketplaceTemplate": {
+      "title": "MarketplaceTemplate",
+      "description": "Publicly published apparel design template in the Crown Culture marketplace.",
+      "type": "object",
+      "properties": {
+        "creatorId": {
+          "type": "string",
+          "description": "UID of the creator who published the template."
+        },
+        "creatorName": {
+          "type": "string",
+          "description": "Public display name of the creator (no PII/email)."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["PUBLIC"],
+          "description": "Marketplace visibility state."
+        },
+        "title": {
+          "type": "string",
+          "description": "Template title (1-60 chars)."
+        },
+        "description": {
+          "type": "string",
+          "description": "Design notes or drop story (0-180 chars)."
+        },
+        "categoryTag": {
+          "type": "string",
+          "enum": ["STREETWEAR", "MINIMAL", "GRAPHIC", "ESSENTIAL", "DROP"],
+          "description": "Marketplace browse category tag."
+        },
+        "garmentType": {
+          "type": "string",
+          "enum": ["TEE", "HOODIE", "SWEATPANTS"]
+        },
+        "fit": {
+          "type": "string",
+          "enum": ["BOXY", "OVERSIZED", "RELAXED"]
+        },
+        "sizeTag": {
+          "type": "string",
+          "enum": ["S", "M", "L", "XL", "XXL"]
+        },
+        "garmentColorHex": {
+          "type": "string"
+        },
+        "garmentColorName": {
+          "type": "string"
+        },
+        "layers": {
+          "type": "array",
+          "description": "Up to 24 design layers."
+        },
+        "saveCount": {
+          "type": "integer",
+          "description": "Number of times users saved this template."
+        },
+        "useCount": {
+          "type": "integer",
+          "description": "Number of times users remixed this template in editor."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "creatorId",
+        "creatorName",
+        "visibility",
+        "title",
+        "description",
+        "categoryTag",
+        "garmentType",
+        "fit",
+        "sizeTag",
+        "garmentColorHex",
+        "garmentColorName",
+        "layers",
+        "saveCount",
+        "useCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavedTemplate": {
+      "title": "SavedTemplate",
+      "description": "User-bookmarked marketplace template saved for quick reuse.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "sourceTemplateId": {
+          "type": "string"
+        },
+        "creatorName": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "categoryTag": {
+          "type": "string",
+          "enum": ["STREETWEAR", "MINIMAL", "GRAPHIC", "ESSENTIAL", "DROP"]
+        },
+        "garmentType": {
+          "type": "string",
+          "enum": ["TEE", "HOODIE", "SWEATPANTS"]
+        },
+        "fit": {
+          "type": "string",
+          "enum": ["BOXY", "OVERSIZED", "RELAXED"]
+        },
+        "sizeTag": {
+          "type": "string",
+          "enum": ["S", "M", "L", "XL", "XXL"]
+        },
+        "garmentColorHex": {
+          "type": "string"
+        },
+        "garmentColorName": {
+          "type": "string"
+        },
+        "layers": {
+          "type": "array"
+        },
+        "savedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "sourceTemplateId",
+        "creatorName",
+        "title",
+        "categoryTag",
+        "garmentType",
+        "fit",
+        "sizeTag",
+        "garmentColorHex",
+        "garmentColorName",
+        "layers",
+        "savedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/designs/{designId}": {
+      "schema": {
+        "$ref": "#/entities/ApparelDesign"
+      },
+      "description": "Per-user saved custom apparel designs."
+    },
+    "/marketplace_templates/{templateId}": {
+      "schema": {
+        "$ref": "#/entities/MarketplaceTemplate"
+      },
+      "description": "Published community clothing design templates."
+    },
+    "/users/{userId}/saved_templates/{templateId}": {
+      "schema": {
+        "$ref": "#/entities/SavedTemplate"
+      },
+      "description": "Per-user saved marketplace templates."
+    }
+  }
+}
